@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.3"><meta name="description" content="不再在 Codex、Antigravity、WorkBuddy 等客户端之间来回切窗口，记录我把日常开发和跨模型评审统一迁到 T3 Code 的原因、实际用法与踩到的坑。"><meta name="author" content="aiChenK"><meta name="theme-color" content="#fcfbf8"><title>为什么我从 Codex、Antigravity、WorkBuddy 统一切换到 T3 Code · Kay&#39;s Blog</title><link rel="canonical" href="https://aichenk.github.io/posts/2027/switch-to-t3-code/"><link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Kay's Blog" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="为什么我从 Codex、Antigravity、WorkBuddy 统一切换到 T3 Code · Kay's Blog"><meta property="og:description" content="不再在 Codex、Antigravity、WorkBuddy 等客户端之间来回切窗口，记录我把日常开发和跨模型评审统一迁到 T3 Code 的原因、实际用法与踩到的坑。"><meta property="og:url" content="https://aichenk.github.io/posts/2027/switch-to-t3-code/"><meta property="og:image" content="https://aichenk.github.io/images/share.png"><meta property="article:published_time" content="2027-01-02T05:39:12.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为什么我从 Codex、Antigravity、WorkBuddy 统一切换到 T3 Code","url":"https://aichenk.github.io/posts/2027/switch-to-t3-code/","datePublished":"2027-01-02T05:39:12.000Z","author":[{"@type":"Person","name":"aiChenK","url":"https://github.com/aiChenK"}]}</script><script>
+      const selected = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = selected || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script><script src="/js/baidu-tongji.js" defer></script><style>mark[data-astro-cid-ee4vuq5d]{font:600 .76rem/1.5 var(--sans);vertical-align:middle;color:var(--color-accent);background:color-mix(in srgb, currentColor 10%, var(--color-background));border-radius:.25rem;margin-inline-end:.55rem;padding:.08rem .4rem;display:inline-block}
+</style><link rel="stylesheet" href="/_astro/_..8J25qZoB.css"><link rel="stylesheet" href="/_astro/Layout.DDLv8L0X.css"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead wrap"><a class="brand" href="/" aria-label="Kay's Blog 首页"><img src="/images/favicon.svg" alt="" width="38" height="38"><span>Kay’s Blog</span></a><nav aria-label="主导航"><a href="/" aria-current="page">文章</a><a href="/notes/">笔记</a><a href="/archives/">归档</a><a href="/tags/">标签</a></nav><div class="tools"><a class="icon-btn" href="/search/" aria-label="搜索" title="搜索（/）"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg></a><button class="icon-btn" id="theme-btn" type="button" aria-label="切换明暗模式"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" /></svg></button></div></header><main id="main" class="wrap"><article data-pagefind-body><header class="post-header"><div class="byline"><a href="/categories/2027/">文章</a><time datetime="2027-01-02T05:39:12.000Z">2027-01-02</time><span>aiChenK</span></div><h1 data-pagefind-meta="title">为什么我从 Codex、Antigravity、WorkBuddy 统一切换到 T3 Code</h1><div class="tags"><a class="tag" href="/tags/t3-code/"><span aria-hidden="true">#</span>t3-code</a><a class="tag" href="/tags/ai/"><span aria-hidden="true">#</span>ai</a></div></header><div class="post-body"><details class="toc-popover" data-pagefind-ignore><summary>文章目录</summary><nav aria-label="文章目录"><ol><li><a href="#-分散使用时的三个麻烦">😕 分散使用时的三个麻烦</a></li><li><a href="#-为什么是-t3-code">🚀 为什么是 T3 Code</a><ol><li><a href="#1-一个面板接管多个提供方旧记录也能带过来">1. 一个面板接管多个提供方，旧记录也能带过来</a></li><li><a href="#2-把跨模型交叉评审变成直接委派">2. 把「跨模型交叉评审」变成直接委派</a></li><li><a href="#3-把常用命令收成项目操作">3. 把常用命令收成项目操作</a></li></ol></li><li><a href="#️-为什么没选其他更重的编排工具">⚖️ 为什么没选其他更重的编排工具</a></li><li><a href="#️-我目前的实际分工">🛠️ 我目前的实际分工</a></li><li><a href="#-踩到的坑与局限">🚧 踩到的坑与局限</a></li><li><a href="#-适合谁以及我的结论">💡 适合谁，以及我的结论</a></li></ol></nav></details><aside class="toc-side" data-pagefind-ignore><a href="#article" class="toc-skip">跳过目录</a><nav aria-labelledby="toc-side-label" data-toc-nav><h2 id="toc-side-label" class="toc-label">文章目录</h2><ol><li><a href="#-分散使用时的三个麻烦">😕 分散使用时的三个麻烦</a></li><li><a href="#-为什么是-t3-code">🚀 为什么是 T3 Code</a><ol><li><a href="#1-一个面板接管多个提供方旧记录也能带过来">1. 一个面板接管多个提供方，旧记录也能带过来</a></li><li><a href="#2-把跨模型交叉评审变成直接委派">2. 把「跨模型交叉评审」变成直接委派</a></li><li><a href="#3-把常用命令收成项目操作">3. 把常用命令收成项目操作</a></li></ol></li><li><a href="#️-为什么没选其他更重的编排工具">⚖️ 为什么没选其他更重的编排工具</a></li><li><a href="#️-我目前的实际分工">🛠️ 我目前的实际分工</a></li><li><a href="#-踩到的坑与局限">🚧 踩到的坑与局限</a></li><li><a href="#-适合谁以及我的结论">💡 适合谁，以及我的结论</a></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-narrow-up" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M16 9l-4 -4" /><path d="M8 9l4 -4" /></svg>回到顶部</button></nav></aside><script type="module">(function(){let e=Array.from(document.querySelectorAll(`[data-toc-nav] a[href^='#']`));if(!e.length)return;let t=[...new Set(e.map(e=>decodeURIComponent(e.hash.slice(1))))].map(e=>document.getElementById(e)).filter(e=>e!==null),n=null,r=0;function i(){r=0;let i=document.documentElement,a=i.scrollTop+innerHeight>=i.scrollHeight-2,o=null;for(let e of t){if(e.getBoundingClientRect().top>96)break;o=e}a&&(o=t[t.length-1]??o);let s=o?.id??null;if(s!==n){n=s;for(let t of e){let e=decodeURIComponent(t.hash.slice(1))===s;e?t.setAttribute(`aria-current`,`true`):t.removeAttribute(`aria-current`);let n=t.closest(`:is(.toc-side, .toc-popover) nav > ol`);if(e&&n&&n.scrollHeight>n.clientHeight){let e=t.offsetTop-n.clientHeight/2,r=matchMedia(`(prefers-reduced-motion: reduce)`).matches;n.scrollTo({top:e,behavior:r?`auto`:`smooth`})}}}}let a=()=>{r||=requestAnimationFrame(i)};document.querySelector(`.toc-side [data-back-to-top]`)?.addEventListener(`click`,()=>scrollTo(0,0)),addEventListener(`scroll`,a,{passive:!0}),addEventListener(`resize`,a),i()})();</script><div id="article" class="prose"><p>前一段时间，我的电脑上同时开着好几个 AI 编程工具：Codex、Antigravity、WorkBuddy，旁边偶尔还会用到 Claude。</p>
+<p>每个工具都有顺手的地方，也各有自己的订阅和额度。但用久了以后，真正消耗精力的往往不是模型本身，而是窗口、项目、历史记录和评审流程全散在不同软件里。</p>
+<p>上个月中旬，我开始把日常开发统一迁到 <a href="https://github.com/pingdotgg/t3code">T3 Code</a>。先说清楚一点：<strong>这次切换不是把原来的工具全换掉，而是给它们换了一个统一入口。</strong> 背后跑的还是我本机已经登录好的 CLI 和账号额度，只是操作界面集中到了同一个地方。</p>
+<p>近期用下来半个月左右，常用的项目和旧会话基本都在这里了。这里记一下我为什么切、现在怎么分工，以及中间踩到的几个坑。</p>
+<h2 id="-分散使用时的三个麻烦">😕 分散使用时的三个麻烦</h2>
+<p>在切换之前，手头几个工具的大致角色是这样的：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>之前主要用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>主力写代码、重构、排查问题、维护项目文档</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td>换一个模型视角做分析、部分开发工作和代码评审</td>
+</tr>
+<tr>
+<td>WorkBuddy / CodeBuddy Code</td>
+<td>拿来白嫖一下腾讯的免费额度，不得不说腾讯这波还是挺大方的 😄</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>没开官方订阅，接的是第三方 API，偶尔用一下</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>顺便区分一下：WorkBuddy 是偏桌面端的通用办公工作台，腾讯把编程研发侧的 CodeBuddy 升级归入了 WorkBuddy Code 体系，其中命令行版的 CodeBuddy Code 支持 ACP（Agent Client Protocol），可以接到外部客户端里使用。</p>
+</blockquote>
+<p>分开用本身也能干活，但慢慢出现了三个很实际的问题：</p>
+<ul>
+<li><strong>上下文和历史记录断层</strong>：同一个项目，昨天在 Codex 里排查过一个问题，今天在 Antigravity 里改了另一块，过几天想翻记录时，得先想清楚当时是在哪个客户端聊的。</li>
+<li><strong>跨模型评审全靠手工交接</strong>：我习惯写完代码换个模型做独立评审。以前的做法是先在原会话用 <code>handoff</code> 生成一份交接文档（存到系统临时目录，脱敏后写明背景、约束、变更范围和建议调用的技能），再手动切到另一个工具开新会话，让它读取这份文档并按 <code>ponytail-review</code> 评审；最后再把评审意见搬回原会话逐项核实和修改。</li>
+<li><strong>项目入口和并行方式各搞一套</strong>：我手上有单仓库项目、多子仓库工作目录、博客、笔记库、技能仓库，还有一堆临时脚本和零散问题。每个客户端管理工作区、跑常用命令和隔离并发分支的习惯都不一样。</li>
+</ul>
+<h2 id="-为什么是-t3-code">🚀 为什么是 T3 Code</h2>
+<p>T3 Code 是一个开源（MIT）的本地 Coding Agent 控制平面。它不转售 token，也不强行绑定某一家模型，而是采用 BYOS（自带订阅）的方式，直接调度本机已经安装并登录好的 Agent CLI，同时提供桌面端、Web 和移动端界面。</p>
+<p>实际用下来，让我决定留下来当主力入口的主要是下面几件事。</p>
+<h3 id="1-一个面板接管多个提供方旧记录也能带过来">1. 一个面板接管多个提供方，旧记录也能带过来</h3>
+<p>我现在在 T3 Code 里只启用了四个实例：<strong>Codex、Antigravity、CodeBuddy Code（通过 ACP 接入）和 Claude</strong>。其他暂不使用的提供方（如 GitHub Copilot、OpenCode、Kiro 等）保持关闭，界面不显得臃肿。</p>
+<p>切换时一个很省心的点是历史会话不用扔，之前的 Codex 和 Claude 记录可以直接导入进来，老项目查背景时还能在同一个列表里翻到。</p>
+<h3 id="2-把跨模型交叉评审变成直接委派">2. 把「跨模型交叉评审」变成直接委派</h3>
+<p>这是我切过来之后<strong>体感最明显</strong>的变化。</p>
+<p>以前用 <code>handoff</code> + <code>ponytail-review</code> 已经能跑通跨模型评审了，只是每轮都得自己当一次中转站 😅：生成临时交接文档、切软件、开新会话、贴路径、等结果、再搬回原会话。而且 <code>handoff</code> 原本是给“换个 Agent 接着干活”设计的，把整段对话压缩成摘要放进 <code>$TMPDIR</code> 或 <code>/tmp</code>，还是得自己管这份临时文件和后续衔接。</p>
+<p>切到 T3 Code 后，<strong>底层的评审标准依然沿用 <code>ponytail-review</code></strong>（按正确性、安全性、并发负载、测试、性能和精简度检查，连同关联的调用方、被调用方一起看，只报有具体依据的问题，不直接改代码），只是把外层的交接搬运换成了我自己写的 <code>t3-cross-review</code> 技能：主会话完成改动后，直接通过 T3 Code 的编排能力异步委派给<strong>另一个提供方</strong>做只读评审，等结果自动回到主会话，再逐项核实、按授权修复。</p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>之前：</span></span>
+<span class="line"><span>  原会话（handoff 生成临时交接文档）──> 手动切客户端开新会话（ponytail-review）──> 手动搬回原会话修复</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>现在：</span></span>
+<span class="line"><span>  主会话（Codex / CodeBuddy Code）</span></span>
+<span class="line"><span>    └── t3-cross-review 异步委派（ponytail-review）──> Antigravity（Gemini）</span></span>
+<span class="line"><span>  主会话接收发现 ──> 对照源码逐项核实 ──> 按授权修复并验证</span></span></code></pre>
+<p>我现在默认把 Antigravity 当作独立评审方（按需切换 Gemini 下的不同模型）：</p>
+<ul>
+<li>平时最常用的是 <strong>Codex → Antigravity</strong>，用来审代码变更、客户端体验改进或共享逻辑。</li>
+<li><strong>CodeBuddy Code（DeepSeek）→ Antigravity</strong> 同样能跑通。有一次修前端弹窗点击外部误关的问题，评审方就抓出了一个漏改的命令面板弹窗组件，以及几处多余的 <code>stopPropagation</code>。</li>
+</ul>
+<blockquote>
+<p>委派评审时，需要守住边界：只传需求、验收条件和本次变更范围，不传完整对话历史、不提前给实现质量下判断，也不发送环境配置、凭据或业务数据。</p>
+</blockquote>
+<h3 id="3-把常用命令收成项目操作">3. 把常用命令收成项目操作</h3>
+<p>T3 Code 可以把项目里常用的命令配置成顶栏的操作按钮和快捷键，比如启动本地服务、构建打包或执行部署脚本，不用每次再切到终端手动敲。如果某个脚本需要在执行时临时传参（比如部署时填版本说明），外面再包一层读取输入的脚本就可以了。</p>
+<h2 id="️-为什么没选其他更重的编排工具">⚖️ 为什么没选其他更重的编排工具</h2>
+<p>迁移过程中，我也看过和体验过其他主打多 Agent 编排的工具。它们和 T3 Code 一样都能接多个执行器，但各自“重”的地方不同，跟我的日常习惯都不太搭：</p>
+<ul>
+<li><strong><a href="https://github.com/stablyai/orca">Orca</a></strong>：主打把同一个提示词同时丢给好几个 Agent，在不同 worktree 里并行跑、再并排对比结果。我平时不需要这种“赛马”式的用法，还是更习惯一个主力模型写完、再委派另一个模型做只读评审。</li>
+<li><strong><a href="https://github.com/Tencent/LoopForge">LoopForge</a></strong>：腾讯开源的 Agent 编排平台，强项是把流程固化成节点，适合长周期、跨天暂停审批、失败重跑的自动化流水线。但我日常大部分时间还是高频交互，而且经常直接对着还没提交的工作区反复调整。</li>
+</ul>
+<p>相比之下，T3 Code 加上几个轻量的自定义 Skill，已经覆盖了我需要的多模型协作和交叉评审，没必要为了用不上的重流程把主力开发入口换得更重。</p>
+<h2 id="️-我目前的实际分工">🛠️ 我目前的实际分工</h2>
+<p>切到统一入口后，各个工具并没有被平均使用，而是按习惯和额度形成了比较清晰的分工——说白了，除了顺手，额度也很重要 😄：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>提供方</th>
+<th>主要职责</th>
+<th>当前定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>编码、重构、排错、文档与脚本改动</td>
+<td>绝对主力，也会使用自带的子代理</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td>默认独立交叉评审方，也承接部分博客整理、开发和问答</td>
+<td>交叉评审为主，日常按需直接使用</td>
+</tr>
+<tr>
+<td>CodeBuddy Code</td>
+<td>想用国产模型或者顺手白嫖点免费额度时用</td>
+<td>补充用，一样能委派 Antigravity 评审</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>没开订阅，接的第三方 API</td>
+<td>留着备用，想起来用一下</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-踩到的坑与局限">🚧 踩到的坑与局限</h2>
+<p>T3 Code 用起来确实省心，但也不是切完就万事大吉。切换后确实遇到了一些问题，比如各工具的 Skill 目录标准不统一、Codex <code>Auto</code> 模式下交叉评审被审批拦截、WorkBuddy 桌面端能力不会跟着进来，以及并发审核和控制平面本身的边界。这块细节比较多，后续单独整理一篇文章记录。</p>
+<h2 id="-适合谁以及我的结论">💡 适合谁，以及我的结论</h2>
+<p>如果你平时只用一个工具、主要在一个项目里按顺序推进，其实完全没必要再套一层 T3 Code，用对应工具自己的 CLI 或桌面端反而更轻。</p>
+<p>但如果你和我一样，同时有两三个订阅或 CLI、同时维护着不少项目，而且已经习惯了「一个模型写代码、另一个模型做独立评审」的协作方式，把它们统一收进 T3 Code 会省掉很多来回切窗口和搬运上下文的开销。</p>
+<p>对我来说，切换最大的价值其实不在某一个炫技功能，而是<strong>把工作入口固定下来</strong>。底层模型和工具以后肯定还会继续变，但项目组织、常用脚本、交叉评审流程和历史记录留在自己手里，后面换哪个提供方，基本都是插拔一下的事。</p></div></div></article><div class="endnote"><span>本文著作权归作者 aiChenK 所有</span><a href="#main">回到顶部<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-narrow-up"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M16 9l-4 -4" /><path d="M8 9l4 -4" /></svg></a></div><nav class="adjacent" aria-label="相邻文章"><a href="/posts/2026/t3-code-script-arguments/" rel="prev"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>上一篇</span>在 T3 Code 中给项目脚本动态传参</a></nav><dialog id="lightbox" aria-label="图片预览"><form method="dialog"><button aria-label="关闭图片">×</button></form></dialog><script type="module">var e=document.querySelector(`#lightbox`),t=new Image;e.append(t);for(let n of document.querySelectorAll(`.prose img:not(a img)`)){let r=document.createElement(`button`);r.className=`enlarge`,r.setAttribute(`aria-label`,`放大图片 `+n.alt),n.replaceWith(r),r.append(n),r.onclick=()=>{t.src=n.currentSrc,t.alt=n.alt,e.showModal()}}if(e.addEventListener(`click`,()=>e.close()),navigator.clipboard)for(let e of document.querySelectorAll(`pre > code`)){let t=document.createElement(`button`);t.className=`copy`,t.textContent=`复制`,t.dataset.pagefindIgnore=``,e.parentElement.prepend(t),t.onclick=async()=>{try{await navigator.clipboard.writeText(e.textContent??``),t.textContent=`已复制`}catch{t.textContent=`请手动复制`}setTimeout(()=>t.textContent=`复制`,1800)}}</script></main><footer class="colophon wrap"><span>© 2015–2027 aiChenK</span><div><a aria-label="GitHub" title="GitHub" href="https://github.com/aiChenK"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-github"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg></a><a aria-label="邮件" title="邮件" href="mailto:aichenk@qq.com"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg></a><a aria-label="订阅 RSS" title="订阅 RSS" href="/rss.xml"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-rss"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M4 4a16 16 0 0 1 16 16" /><path d="M4 11a9 9 0 0 1 9 9" /></svg></a></div></footer><script type="module">var e=document.documentElement,t=document.querySelector(`#theme-btn`);function n(n){e.dataset.theme=n;let r=n===`dark`?`切换至浅色模式`:`切换至深色模式`;t.title=r,t.setAttribute(`aria-label`,r),document.querySelector(`meta[name="theme-color"]`)?.setAttribute(`content`,getComputedStyle(document.body).backgroundColor)}n(e.dataset.theme),t.addEventListener(`click`,()=>{let t=e.dataset.theme===`dark`?`light`:`dark`;localStorage.setItem(`theme`,t),n(t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{localStorage.getItem(`theme`)||n(e?`dark`:`light`)}),document.addEventListener(`keydown`,e=>{if(e.key===`/`&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector(`input:focus, textarea:focus, [contenteditable]:focus, dialog[open]`)){e.preventDefault();let t=document.querySelector(`input[type=search]`);t?t.focus():location.pathname!==`/search/`&&location.assign(`/search/`)}});</script></body></html>
